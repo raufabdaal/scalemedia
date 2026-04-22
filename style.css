@@ -95,6 +95,21 @@ section {
     z-index: 1000;
 }
 
+.nav-left {
+    display: flex;
+    align-items: center;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    margin-right: 16px;
+    transition: transform 0.2s ease;
+}
+.nav-logo:hover {
+    transform: scale(1.05);
+}
+
 .nav-badge {
     background: rgba(0,196,140,0.12);
     border: 1px solid rgba(0,196,140,0.25);

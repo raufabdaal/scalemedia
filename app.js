@@ -200,6 +200,7 @@ const appState = {
 document.addEventListener('DOMContentLoaded', () => {
     initHeroGrid();
     initDiscoveryTool();
+    initContactForm();
     initAnimations();
     initMobileMenu();
 });
@@ -522,4 +523,59 @@ function initMobileMenu() {
             }
         });
     }
+}
+
+// ==========================================================================
+// CONTACT FORM AJAX SUBMISSION
+// ==========================================================================
+
+function initContactForm() {
+    const form = document.getElementById('contactForm');
+    if (!form) return;
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault(); // Prevent redirect
+        
+        const btn = form.querySelector('.btn-submit');
+        const originalText = btn.innerHTML;
+        
+        // Loading state
+        btn.innerHTML = 'Sending...';
+        btn.disabled = true;
+
+        try {
+            const formData = new FormData(form);
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            });
+
+            if (response.ok) {
+                // Success state
+                btn.innerHTML = 'Message Sent ✓';
+                btn.style.backgroundColor = 'var(--accent-green)';
+                btn.style.color = '#fff';
+                form.reset();
+                
+                // Reset after 4 seconds
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.backgroundColor = 'white';
+                    btn.style.color = '#0D1117';
+                    btn.disabled = false;
+                }, 4000);
+            } else {
+                // Error state
+                btn.innerHTML = 'Error. Try Again.';
+                btn.disabled = false;
+            }
+        } catch (error) {
+            btn.innerHTML = 'Error. Try Again.';
+            btn.disabled = false;
+            console.error('Form submission error:', error);
+        }
+    });
 }
