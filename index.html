@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Solutions | I build AI tools businesses actually use</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Sticky Navigation -->
+    <nav class="site-nav">
+        <div class="nav-left">
+            <div class="nav-badge">
+                <span class="pulse-dot"></span>
+                <span class="badge-text">// Available for projects</span>
+            </div>
+        </div>
+        <div class="nav-center">
+            <a href="#work">Work</a>
+            <a href="#discovery">Discovery</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="nav-right">
+            <a href="#contact" class="btn-nav-cta">Let's Talk &rarr;</a>
+        </div>
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-toggle" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- SECTION 1: HERO -->
+    <section class="hero-section" id="hero">
+        <canvas id="hero-grid" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.6"></canvas>
+        <div class="hero-content">
+            <div class="hero-pill-large">
+                <span class="pulse-dot"></span>
+                <span>// Available for projects</span>
+            </div>
+            
+            <h1 class="hero-headline">
+                I build AI tools<br>businesses <span class="highlight-green">actually</span> use.
+            </h1>
+            
+            <p class="hero-subtext">
+                Custom AI-powered web tools for service businesses. Delivered in 7 days. Built to generate real ROI.
+            </p>
+            
+            <div class="hero-actions">
+                <a href="#work" class="btn-primary">See My Work &rarr;</a>
+                <a href="#about" class="btn-secondary">Read About Me</a>
+            </div>
+            
+            <!-- Bottom Stat Strip -->
+            <div class="hero-stat-strip">
+                <div class="stat-pill">3 Live Demos</div>
+                <div class="stat-pill">7-Day Delivery</div>
+                <div class="stat-pill">$0 to Live</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: THE BUSINESS DISCOVERY TOOL -->
+    <section class="discovery" id="discovery">
+        <div class="section-header text-center">
+            <span class="section-label">// Discovery Tool</span>
+            <h2 class="section-title">Find your operation gaps<br>in 3 minutes.</h2>
+            <p class="section-subtext">Answer honestly. We will show you exactly what is costing your business — and what solving it would mean in numbers.</p>
+        </div>
+
+        <!-- Interactive Tool Container -->
+        <div class="discovery-tool" id="discoveryTool">
+            
+            <!-- STEP 0: Industry Selector -->
+            <div class="tool-step active" id="step0">
+                <h3 class="step-title">What type of business are you?</h3>
+                <div class="industry-grid">
+                    <div class="industry-card" data-industry="healthcare">
+                        <span class="industry-icon">🏥</span>
+                        <span class="industry-name">Healthcare</span>
+                        <div class="coming-soon-overlay" style="display: none;">Coming Soon</div>
+                    </div>
+                    <div class="industry-card disabled" data-industry="education">
+                        <span class="industry-icon">🏫</span>
+                        <span class="industry-name">Education</span>
+                        <div class="coming-soon-overlay">Coming Soon</div>
+                    </div>
+                    <div class="industry-card disabled" data-industry="legal">
+                        <span class="industry-icon">⚖️</span>
+                        <span class="industry-name">Legal</span>
+                        <div class="coming-soon-overlay">Coming Soon</div>
+                    </div>
+                    <div class="industry-card" data-industry="other">
+                        <span class="industry-icon">🏢</span>
+                        <span class="industry-name">Other Business</span>
+                        <div class="coming-soon-overlay" style="display: none;">Coming Soon</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 1: Problem Discovery -->
+            <div class="tool-step" id="step1">
+                <h3 class="step-title" id="step1Title">Tell us about your operations</h3>
+                <p class="step-subtitle" id="step1Subtitle">Select every situation that applies to your facility.</p>
+                
+                <div class="problem-grid" id="problemGrid">
+                    <!-- Problems rendered via JS -->
+                </div>
+
+                <div class="step-actions">
+                    <p class="selection-hint">Select all that apply</p>
+                    <button id="btnSeeSolutions" class="btn-primary-action disabled" disabled>See My Solutions &rarr;</button>
+                </div>
+            </div>
+
+            <!-- LOADING STATE -->
+            <div class="tool-step" id="loadingState">
+                <div class="loading-container">
+                    <h3 class="step-title">Analysing your business</h3>
+                    <div class="loading-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: Results -->
+            <div class="tool-step" id="step2">
+                <div class="results-header">
+                    <p>Based on your selection, we identified <span id="gapCount" class="highlight-green bold">0</span> operational gaps — here is what they are costing you.</p>
+                </div>
+
+                <div class="results-list" id="resultsList">
+                    <!-- Result cards rendered via JS -->
+                </div>
+
+                <!-- Total Impact Box -->
+                <div class="total-impact-box">
+                    <div class="impact-left">
+                        <p class="impact-label">Total estimated monthly loss across your selected gaps:</p>
+                        <h3 class="impact-total text-green" id="totalLoss">UGX 0</h3>
+                    </div>
+                    <div class="impact-right">
+                        <p class="investment-label">Total investment to fix all gaps:</p>
+                        <p class="investment-range" id="totalInvestment">UGX 0</p>
+                        <p class="roi-label text-amber" id="roiText">Your ROI in month 1: UGX 0</p>
+                    </div>
+                </div>
+
+                <div class="results-actions">
+                    <a href="#" id="btnBookConsultation" class="btn-primary-full">Book a free 30-minute consultation &rarr;</a>
+                    <a href="#services" class="btn-secondary-link">Or view the specific solutions we would build &rarr;</a>
+                    <button id="btnReset" class="btn-reset">Start Over</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: OUR WORK -->
+    <section class="work" id="work">
+        <span class="section-label">// Selected Work</span>
+        <h2 class="section-title">Five Projects.<br>Five Problems Solved.</h2>
+
+        <div class="bento-grid">
+            <!-- Row 1: Two cards -->
+            <div class="bento-card project-card">
+                <div class="card-color-block" style="background-color: #0F1117;">
+                    <span class="project-name-large text-white">Vance Legal</span>
+                </div>
+                <div class="card-content-bottom">
+                    <span class="tag-pill violet">Legal Tech</span>
+                    <h3 class="bento-title">Vance Legal</h3>
+                    <p class="bento-desc">Full law firm website with embedded AI receptionist that qualifies leads and routes clients to the right attorney. Available 24/7.</p>
+                    <div class="stack-row">HTML · CSS · JS · Chatbase · Vercel</div>
+                    <a href="https://vance-legal-demo.vercel.app" target="_blank" class="view-link text-green">View Live Demo &rarr;</a>
+                </div>
+            </div>
+
+            <div class="bento-card project-card">
+                <div class="card-color-block" style="background-color: #2D1B69;">
+                    <span class="project-name-large" style="color: rgba(255,255,255,0.9);">ShiftCopy</span>
+                </div>
+                <div class="card-content-bottom">
+                    <span class="tag-pill violet">Content Tools</span>
+                    <h3 class="bento-title">ShiftCopy</h3>
+                    <p class="bento-desc">Paste any content. Get 10 tweets, 3 LinkedIn posts, an email summary, and pull quotes in 30 seconds.</p>
+                    <div class="stack-row">HTML · CSS · JS · Groq API · Vercel</div>
+                    <a href="https://shift-copy-rho.vercel.app" target="_blank" class="view-link text-green">View Live Demo &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Row 2: Three cards -->
+            <div class="bento-card project-card">
+                <div class="card-color-block" style="background-color: #0F2027;">
+                    <span class="project-name-large" style="color: rgba(0,212,161,0.9);">DraftFlow</span>
+                </div>
+                <div class="card-content-bottom">
+                    <span class="tag-pill green">Business Tools</span>
+                    <h3 class="bento-title">DraftFlow</h3>
+                    <p class="bento-desc">Six fields about your project. A complete 8-section professional proposal ready to send in 60 seconds.</p>
+                    <div class="stack-row">HTML · CSS · JS · Groq API · Vercel</div>
+                    <a href="https://draft-flow-kappa.vercel.app" target="_blank" class="view-link text-green">View Live Demo &rarr;</a>
+                </div>
+            </div>
+
+            <div class="bento-card project-card">
+                <div class="card-color-block" style="background-color: #1a2e1a;">
+                    <span class="project-name-large" style="color: rgba(255,255,255,0.9);">Bongi Workshop</span>
+                </div>
+                <div class="card-content-bottom">
+                    <span class="tag-pill green">Manufacturing</span>
+                    <h3 class="bento-title">Bongi Workshop</h3>
+                    <p class="bento-desc">Industrial metal fabrication company website. Dark editorial design with full services, gallery, and contact system.</p>
+                    <div class="stack-row">HTML · CSS · JS · Vercel</div>
+                    <a href="https://bongi-workshop.vercel.app" target="_blank" class="view-link text-green">View Live Demo &rarr;</a>
+                </div>
+            </div>
+
+            <div class="bento-card project-card">
+                <div class="card-color-block" style="background-color: #1a1200;">
+                    <span class="project-name-large" style="color: rgba(198,153,63,0.95);">Rashid Donz</span>
+                </div>
+                <div class="card-content-bottom">
+                    <span class="tag-pill amber">Investment Portfolio</span>
+                    <h3 class="bento-title">Rashid Donz</h3>
+                    <p class="bento-desc">Multi-sector investment portfolio site with live Forex trading chart, real estate listings, automotive gallery, and before/after modification sliders.</p>
+                    <div class="stack-row">HTML · CSS · JS · TradingView · Vercel</div>
+                    <a href="https://rashid-investments.vercel.app" target="_blank" class="view-link text-green">View Live Demo &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: SERVICES AND PRICING -->
+    <section class="services" id="services">
+        <span class="section-label">// Investment</span>
+        <h2 class="section-title">Transparent pricing.<br>No surprises.</h2>
+
+        <div class="pricing-grid">
+            <!-- Starter Card -->
+            <div class="pricing-card starter-card">
+                <span class="tier-name">Starter</span>
+                <div class="price-box">
+                    <span class="price">1,500,000</span>
+                    <span class="price-sub">UGX setup + 300,000/mo</span>
+                </div>
+                <hr class="price-divider">
+                <ul class="feature-list">
+                    <li><span class="check text-green">✓</span> AI Chat & Intake Systems</li>
+                    <li><span class="check text-green">✓</span> Trained on your business content</li>
+                    <li><span class="check text-green">✓</span> Lead capture and routing</li>
+                    <li><span class="check text-green">✓</span> 30 days support</li>
+                    <li class="disabled"><span class="cross">✗</span> Content Automation Tools</li>
+                    <li class="disabled"><span class="cross">✗</span> Custom Internal AI Tools</li>
+                </ul>
+                <a href="#contact" class="btn-pricing-starter">Get Started</a>
+            </div>
+
+            <!-- Growth Card -->
+            <div class="pricing-card growth-card">
+                <div class="popular-badge">Most Popular</div>
+                <span class="tier-name">Growth</span>
+                <div class="price-box">
+                    <span class="price">3,500,000</span>
+                    <span class="price-sub">UGX setup + 400,000/mo</span>
+                </div>
+                <hr class="price-divider">
+                <ul class="feature-list">
+                    <li><span class="check text-green">✓</span> All Starter features</li>
+                    <li><span class="check text-green">✓</span> Content Automation Tools</li>
+                    <li><span class="check text-green">✓</span> Custom repurposing system built for your specific workflow. Optional monthly retainer.</li>
+                    <li><span class="check text-green">✓</span> Monthly performance report</li>
+                    <li><span class="check text-green">✓</span> 60 days priority support</li>
+                </ul>
+                <a href="#contact" class="btn-pricing-growth">Get Started</a>
+            </div>
+
+            <!-- Full Package Card -->
+            <div class="pricing-card complete-card">
+                <span class="tier-name-complete">Complete</span>
+                <div class="price-box">
+                    <span class="price-complete text-green">7,000,000</span>
+                </div>
+                <span class="price-sub-complete">UGX setup + 700,000/mo</span>
+                <hr class="price-divider-complete">
+                <ul class="feature-list-complete text-white">
+                    <li><span class="check text-green">✓</span> Everything in Growth plan</li>
+                    <li><span class="check text-green">✓</span> Custom records & database</li>
+                    <li><span class="check text-green">✓</span> Staff attendance tracking</li>
+                    <li><span class="check text-green">✓</span> Payroll automation</li>
+                    <li><span class="check text-green">✓</span> Quarterly system upgrades</li>
+                    <li><span class="check text-green">✓</span> Dedicated WhatsApp support</li>
+                </ul>
+                <a href="#contact" class="btn-pricing-complete">Book Consultation</a>
+            </div>
+        </div>
+        
+        <p class="pricing-disclaimer">
+            All prices in Uganda Shillings. International clients billed in USD. Custom pricing available for multi-location businesses.
+        </p>
+    </section>
+
+    <!-- SECTION 5: ABOUT -->
+    <section class="about-section" id="about">
+        <div class="split-layout">
+            <div class="split-left">
+                <span class="section-label">// The Consultant</span>
+                <h2 class="section-title">Built from<br>the inside out.</h2>
+                <p class="about-body">
+                    I built my first AI tool after seeing firsthand how businesses manage operations, mostly manually, mostly with tools they have outgrown. I understood the operational problem before I understood the technical solution.
+                </p>
+                <p class="about-body">
+                    I do not sell software. I sell outcomes. Every system I build starts with understanding your specific operation. The technology is the last step, not the first.
+                </p>
+                <div class="stack-list dark-card">
+                    <span>HTML/CSS</span> • <span>Vanilla JS</span> • <span>Supabase</span> • <span>AI APIs</span> • <span>Serverless</span>
+                </div>
+            </div>
+            <div class="split-right about-bento">
+                <div class="small-bento white-card">
+                    <h4 class="sb-title">Free Assessment</h4>
+                    <p class="sb-desc">We map out your current operational flow and identify exact bottlenecks costing you money.</p>
+                </div>
+                <div class="small-bento white-card">
+                    <h4 class="sb-title">48hr Demo</h4>
+                    <p class="sb-desc">See a working prototype of your custom AI solution within two days of our consultation.</p>
+                </div>
+                <div class="small-bento white-card">
+                    <h4 class="sb-title">7-Day Delivery</h4>
+                    <p class="sb-desc">From brief to live deployed system integrated into your existing operations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: CONTACT -->
+    <section class="contact-section" id="contact">
+        <span class="section-label-center">// Let's Work Together</span>
+        <h2 class="contact-headline">Have a project in mind?</h2>
+        <p class="contact-subtext">Tell me what you're building and I'll tell you if I can help. No commitment.</p>
+
+        <div class="contact-form-container">
+            <form id="contactForm" action="https://formspree.io/f/mvzdwvob" method="POST">
+                <div class="form-row">
+                    <input type="text" name="name" placeholder="Name" required>
+                    <input type="email" name="email" placeholder="Email" required>
+                </div>
+                <div class="form-row">
+                    <textarea name="message" rows="4" placeholder="What do you need built?" required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Send Message &rarr;</button>
+            </form>
+        </div>
+        
+        <p class="contact-footer-text">Alternatively: rauf@scalemedia.pro · Responds within 24h</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-left">[YOUR NAME]</div>
+        <div class="footer-right">Built by me, for you.</div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/256701098494?text=Hello,%20I%20would%20like%20a%20free%20consultation" class="floating-wa" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span class="tooltip">Chat with us</span>
+    </a>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
